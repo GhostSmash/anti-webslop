@@ -17,17 +17,17 @@ The rescue never repaints `html`, `body`, heroes or canvases.
 /* anti-slop-base.css: requires the --aw-* tokens */
 
 /* 1. Glossy stripes: only layers named as shine effects */
-:root[data-aw-theme] :is([class*="shine"], [class*="shimmer-btn"], [class*="glare"], [class*="sheen"],
+:root[data-aw-theme] :is([class~="shine"], [class~="btn-shine"], [class~="shine-effect"], [class~="shimmer-btn"], [class~="glare"], [class~="sheen"],
   [data-aw-strip-pseudo]):where(:not([data-keep-bg]))::before,
-:root[data-aw-theme] :is([class*="shine"], [class*="shimmer-btn"], [class*="glare"], [class*="sheen"],
+:root[data-aw-theme] :is([class~="shine"], [class~="btn-shine"], [class~="shine-effect"], [class~="shimmer-btn"], [class~="glare"], [class~="sheen"],
   [data-aw-strip-pseudo]):where(:not([data-keep-bg]))::after {
   background-image: none;
   animation: none;
 }
 
 /* 2. Gradient buttons: flatten and restore a solid fill in the same rule */
-:root[data-aw-theme] :is(button, a, [role="button"]):is([class*="bg-gradient-"], [class*="bg-linear-"],
-  [class*="btn-gradient"], [class*="shine"]):where(:not([data-keep-bg])) {
+:root[data-aw-theme] :is(button, a, [role="button"]):is([class^="bg-gradient-"], [class*=" bg-gradient-"],
+  [class^="bg-linear-"], [class*=" bg-linear-"], [class~="btn-gradient"], [class~="shine"], [class~="btn-shine"]):where(:not([data-keep-bg])) {
   background-image: none;
   background-color: var(--aw-accent);
   border-color: transparent;
@@ -36,9 +36,9 @@ The rescue never repaints `html`, `body`, heroes or canvases.
 }
 
 /* 3. Semantic actions keep their meaning */
-:root[data-aw-theme] :is(button, a, [role="button"]):is([data-tone="danger"], [class*="danger"],
-  [class*="destructive"], [class*="report"], [class*="bg-red-"], [class*="from-red-"],
-  [class*="from-rose-"]):where(:not([data-keep-bg])) {
+:root[data-aw-theme] :is(button, a, [role="button"]):is([data-tone="danger"], [class~="danger"], [class~="btn-danger"], [class~="destructive"], [class~="btn-destructive"], [class~="btn-report"], [class~="report-button"],
+  [class^="bg-red-"], [class*=" bg-red-"], [class^="from-red-"], [class*=" from-red-"],
+  [class^="from-rose-"], [class*=" from-rose-"]):where(:not([data-keep-bg])) {
   background-image: none;
   background-color: var(--aw-danger-bg);
   border-color: var(--aw-danger);
@@ -46,8 +46,9 @@ The rescue never repaints `html`, `body`, heroes or canvases.
   -webkit-text-fill-color: currentColor;
 }
 :root[data-aw-theme] :is(button, a, [role="button"]):is([data-tone="info"], [class*="btn-info"],
-  [class*="bg-blue-"], [class*="bg-sky-"], [class*="from-blue-"],
-  [class*="from-sky-"]):where(:not([data-keep-bg])) {
+  [class^="bg-blue-"], [class*=" bg-blue-"],
+  [class^="bg-sky-"], [class*=" bg-sky-"], [class^="from-blue-"], [class*=" from-blue-"],
+  [class^="from-sky-"], [class*=" from-sky-"]):where(:not([data-keep-bg])) {
   background-image: none;
   background-color: var(--aw-info-bg);
   border-color: var(--aw-info);
@@ -60,7 +61,7 @@ The rescue never repaints `html`, `body`, heroes or canvases.
   box-shadow: var(--aw-specular);
   text-shadow: none;
 }
-:root[data-aw-theme] :is([class*="glow"], [class*="neon"], [class*="card"], [class*="shadow-purple"],
+:root[data-aw-theme] :is([class*="glow"], [class*="neon"], [class*="shadow-purple"],
   [class*="shadow-violet"], [class*="shadow-fuchsia"], [class*="shadow-cyan"],
   [class*="shadow-[0_0"]):where(:not([data-keep-shadow], button, [class*="btn"])) {
   box-shadow: var(--aw-specular), var(--aw-shadow);
@@ -120,7 +121,7 @@ The rescue never repaints `html`, `body`, heroes or canvases.
   outline: 2px solid var(--aw-accent-text);
   outline-offset: 2px;
 }
-:root[data-aw-theme] :is(table, time, [data-metric], [class*="stat"], [class*="price"]) {
+:root[data-aw-theme] :is(table, time, [data-metric], [data-stat], [class~="stat"], [class~="stats"], [class~="stat-value"], [class~="price"]) {
   font-variant-numeric: tabular-nums;
 }
 @media (prefers-reduced-motion: reduce) {

@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Any agent that reads SKILL.md. File and shell access enable workspace scanning; without them the skill works from attached code. Redesign research needs web access or user-supplied references. No scripts required."
 metadata:
   author: GhostSmash
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Anti-Webslop

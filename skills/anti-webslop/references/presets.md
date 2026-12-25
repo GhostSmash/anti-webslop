@@ -15,13 +15,13 @@ Color budget: about 60% canvas, 30% surfaces and text, 10% accent. Status colors
 Apply with `<html data-aw-theme="obsidian">`. One theme per page.
 
 ```css
-:root, :root[data-aw-theme] {
+:root[data-aw-theme] {
   --aw-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --aw-ease-move: cubic-bezier(0.77, 0, 0.175, 1);
   --aw-font-sans: ui-sans-serif, system-ui, sans-serif;
   --aw-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
 }
-:root, :root[data-aw-theme="obsidian"] {
+:root[data-aw-theme="obsidian"] {
   color-scheme: dark;
   --aw-canvas: #09090b; --aw-surface: #111216; --aw-elevated: #181a20;
   --aw-border: rgba(255,255,255,0.08); --aw-border-strong: rgba(255,255,255,0.16);
