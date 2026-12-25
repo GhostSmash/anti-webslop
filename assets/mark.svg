@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#181a20"/>
+      <stop offset="100%" stop-color="#111216"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#09090b" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="18" y="18" width="92" height="92" rx="16" fill="url(#g)" stroke="#ffffff" stroke-opacity="0.1"/>
+  <!-- 3x3 tile grid with one tile lifted/removed -->
+  <g fill="#181a20" stroke="#ffffff" stroke-opacity="0.12">
+    <rect x="30" y="30" width="20" height="20" rx="4"/>
+    <rect x="54" y="30" width="20" height="20" rx="4"/>
+    <!-- top-right removed -->
+    <rect x="30" y="54" width="20" height="20" rx="4"/>
+    <rect x="54" y="54" width="20" height="20" rx="4"/>
+    <rect x="78" y="54" width="20" height="20" rx="4"/>
+    <rect x="30" y="78" width="20" height="20" rx="4"/>
+    <rect x="54" y="78" width="20" height="20" rx="4"/>
+    <rect x="78" y="78" width="20" height="20" rx="4" fill="#6366f1" fill-opacity="0.22" stroke="#6366f1" stroke-opacity="0.8"/>
+  </g>
+  <!-- Crisp diagonal cut -->
+  <line x1="24" y1="104" x2="104" y2="24" stroke="#6366f1" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
