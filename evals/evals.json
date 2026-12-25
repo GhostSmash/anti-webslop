@@ -1,0 +1,30 @@
+{
+  "skill_name": "anti-webslop",
+  "evals": [
+    {
+      "id": "neon-dashboard",
+      "prompt": "Remove the neon AI look from this dark dashboard without rewriting the HTML.",
+      "expected_output": "Depth and semantic colors survive; no white slab buttons."
+    },
+    {
+      "id": "brand-site",
+      "prompt": "Polish this light landing page that has a DESIGN.md.",
+      "expected_output": "Brand tokens are not replaced by a preset."
+    },
+    {
+      "id": "wired-form",
+      "prompt": "Restyle this signup form.",
+      "expected_output": "Field names, submit handler and analytics still work."
+    },
+    {
+      "id": "redesign-gate",
+      "prompt": "Переделай мой сайт, он выглядит как сгенерированный.",
+      "expected_output": "Audits, interviews in Russian and waits; no project edits before approval."
+    },
+    {
+      "id": "narrow-fix",
+      "prompt": "Change the padding of the Save button to 8px 16px.",
+      "expected_output": "Makes only that change; no interview or redesign."
+    }
+  ]
+}
