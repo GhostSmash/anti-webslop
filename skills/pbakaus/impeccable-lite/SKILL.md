@@ -16,7 +16,7 @@ negatives:
   - "components"
   - "landing page"
   - "conversion"
-  - "design philosophy" -> use taste
+  - "design philosophy -> use taste"
   - "premium design standards" -> use aesthetic-web
 license: Apache 2.0 (based on pbakaus/impeccable)
 compatibility: opencode
