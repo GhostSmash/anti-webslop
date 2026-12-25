@@ -1,5 +1,5 @@
 ---
-name: impeccable
+name: impeccable-lite
 description: "Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, or improve frontend interfaces. Triggers: design audit, UI critique, redesign, polish UI, design review, anti-patterns, design quality, improve design."
 triggers:
   - "impeccable"
