@@ -1,0 +1,476 @@
+/* ==========================================================================
+   anti-slop-base.css — часть библиотеки anti-webslop
+   Строгий тёмный минимализм для семантического (и не очень) HTML.
+
+   ПОДКЛЮЧЕНИЕ: последним стилем перед </head>, после всех остальных.
+   <link rel="stylesheet" href="anti-slop-base.css">
+
+   КАК УСТРОЕНО
+   - «Краска» (цвета, фоны, рамки, тени, скругления) — с !important,
+     чтобы перебивать классы сайта.
+   - Раскладка (отступы, flex, ширины) — без !important, чтобы не ломать
+     чужую вёрстку. Классы сайта могут её переопределить.
+   - Тема настраивается только через переменные в :root.
+
+   ЛАЗЕЙКА: data-keep-bg на элементе сохраняет его фоновую картинку.
+   ========================================================================== */
+
+
+/* 1. ТОКЕНЫ ---------------------------------------------------------------- */
+:root {
+  color-scheme: dark;            /* тёмные нативные контролы и скроллбары */
+
+  --bg: #0e0f11;                 /* фон страницы */
+  --surface: #16171a;            /* карточки, поля, меню */
+  --surface-hover: #1d1f23;
+  --border: #282a2f;
+  --border-strong: #3c3f46;      /* рамка при наведении */
+  --text: #e6e7e9;
+  --text-muted: #8b8f98;
+  --accent: #e6e7e9;             /* главная кнопка, фокус, чекбоксы */
+  --on-accent: #0e0f11;          /* текст поверх --accent */
+  --radius: 6px;
+
+  /* Сетка 8px. --space-half — единственный полушаг, для мелких деталей */
+  --space-half: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas,
+               monospace;
+
+  --speed: 120ms;
+}
+
+
+/* 2. УБИЙЦА СЛОПА ---------------------------------------------------------- */
+/* :where() имеет нулевую специфичность, поэтому правила ниже по файлу
+   могут точечно вернуть себе то, что здесь отключено. */
+
+/* Градиенты и фоновые картинки. <img> не затрагиваются. */
+:where(*:not([data-keep-bg])),
+:where(*:not([data-keep-bg]))::before,
+:where(*:not([data-keep-bg]))::after {
+  background-image: none !important;
+}
+
+/* Стекло, тени, свечения. Рамки — одного цвета. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-color: var(--border) !important;
+}
+
+/* Неоновые drop-shadow и blur. Фото и видео не трогаем. */
+:where(*:not(img, picture, video, canvas)) {
+  filter: none !important;
+}
+
+/* Декоративные «пятна» на фоне: без blur они стали бы плотными кругами */
+:where(div, span):where([class*="blur-"], [class*="blob"], [class*="glow"]):empty,
+body::before,
+body::after {
+  display: none !important;
+}
+
+/* Весь текст наследует цвет темы. Это чинит тёмный текст из светлых тем
+   и прозрачный «градиентный» текст. Блоки кода и SVG не трогаем. */
+:where(body *:not(pre *, svg *)) {
+  color: inherit !important;
+}
+
+*,
+*::before,
+*::after {
+  -webkit-text-fill-color: currentColor !important;
+}
+
+:where([class*="bg-clip-text"], [class*="gradient"]) {
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+}
+
+
+/* 3. САЙТЫ НА КЛАССАХ (Tailwind и подобные) -------------------------------- */
+/* Без этого белые карточки остались бы белыми со светлым текстом.
+   Это эвристики по именам классов: если что-то задело лишнее, правьте тут. */
+:where(
+  [class^="bg-"], [class*=" bg-"],
+  [class*="card"], [class*="panel"], [class*="modal"],
+  [class*="dropdown"], [class*="popover"], [class*="glass"],
+  [style*="background"]
+):where(:not([class*="bg-transparent"], [class*="bg-clip"])) {
+  background-color: var(--surface) !important;
+}
+
+:where([class*="rounded"]:not([class*="rounded-full"], [class*="rounded-none"]),
+       [class*="card"], [class*="panel"], [class*="modal"]) {
+  border-radius: var(--radius) !important;
+}
+
+/* Карточкам — чёткая рамка и ровные края внутри */
+:where([class~="card"]) { border: 1px solid var(--border) !important; }
+[class~="card"] > :first-child { margin-top: 0; }
+[class~="card"] > :last-child  { margin-bottom: 0; }
+
+/* Никаких «прыжков» и увеличения при наведении */
+:where([class*="card"], [class*="hover:scale"], [class*="hover:-translate"]):hover {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+}
+
+
+/* 4. БАЗА И ТИПОГРАФИКА ---------------------------------------------------- */
+html,
+body {
+  background-color: var(--bg) !important;
+}
+
+body {
+  margin: 0;
+  color: var(--text) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px;
+  line-height: 24px;             /* кратно 8 */
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--text) !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1 { font-size: 32px; line-height: 1.25; }  /* без px: не слипнется, */
+h2 { font-size: 24px; line-height: 1.334; } /* если сайт увеличил кегль */
+h3 { font-size: 18px; line-height: 1.334; }
+h4, h5, h6 { font-size: 14px; line-height: 1.715; }
+
+p, ul, ol, blockquote, figure { margin: 0 0 var(--space-2); }
+ul, ol { padding-left: var(--space-3); }
+
+small,
+figcaption {
+  color: var(--text-muted) !important;
+  font-size: 12px;
+}
+
+blockquote {
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--border);
+  color: var(--text-muted) !important;
+}
+
+hr {
+  margin: var(--space-4) 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+img, video, svg { max-width: 100%; }
+
+::selection { background: var(--accent); color: var(--on-accent); }
+
+
+/* 5. СТРУКТУРА СТРАНИЦЫ ---------------------------------------------------- */
+header {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg) !important;   /* липкая шапка не просвечивает */
+}
+
+header:has(> nav) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+nav ul,
+nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  padding: var(--space-half) var(--space-1);
+  border-radius: var(--radius) !important;
+  color: var(--text-muted) !important;
+  text-decoration: none !important;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  background-color: var(--surface-hover) !important;
+  color: var(--text) !important;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-2);
+}
+
+section { margin: 0 0 var(--space-6); }
+
+article {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius) !important;
+  background-color: var(--surface) !important;
+}
+
+article > :first-child { margin-top: 0; }
+article > :last-child  { margin-bottom: 0; }
+
+footer {
+  padding: var(--space-3);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted) !important;
+}
+
+
+/* 6. ССЫЛКИ И КОД ---------------------------------------------------------- */
+a {
+  color: var(--text) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-color: var(--text); }
+
+code, kbd, samp, pre {
+  font-family: var(--font-mono) !important;
+  font-size: 13px;
+}
+
+code,
+kbd {
+  padding: 0 var(--space-half);
+  border: 1px solid var(--border);
+  border-radius: var(--space-half) !important;
+  background-color: var(--surface) !important;
+}
+
+pre {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2);
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius) !important;
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+  background-color: transparent !important;
+}
+
+
+/* 7. КНОПКИ И ФОРМЫ -------------------------------------------------------- */
+button,
+input:where([type="button"], [type="submit"], [type="reset"]),
+[role="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+button:hover,
+input:where([type="button"], [type="submit"], [type="reset"]):hover,
+[role="button"]:hover {
+  border-color: var(--border-strong) !important;
+  background-color: var(--surface-hover) !important;
+}
+
+/* Главное действие */
+button[type="submit"],
+input[type="submit"] {
+  border-color: var(--accent) !important;
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+  background-color: var(--accent) !important;
+  opacity: 0.88;
+}
+
+input:where(:not([type="checkbox"], [type="radio"], [type="range"],
+                 [type="button"], [type="submit"], [type="reset"],
+                 [type="image"])),
+select,
+textarea {
+  max-width: 100%;
+  min-height: 32px;
+  padding: var(--space-half) var(--space-1);
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px;
+}
+
+textarea { min-height: 96px; resize: vertical; }
+
+/* Своя стрелка у select: одинаковый вид во всех браузерах */
+select:not([multiple], [size]) {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: var(--space-4);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238b8f98' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat;
+  background-position: right var(--space-1) center;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  -webkit-appearance: auto !important;
+  appearance: auto !important;
+  width: 16px;
+  height: 16px;
+  margin: 0 var(--space-half) 0 0;
+  vertical-align: text-bottom;
+  accent-color: var(--accent);
+}
+input[type="range"] { accent-color: var(--accent); }
+
+input:hover,
+select:hover,
+textarea:hover { border-color: var(--border-strong) !important; }
+
+::placeholder {
+  color: var(--text-muted) !important;
+  -webkit-text-fill-color: var(--text-muted) !important;
+  opacity: 1;
+}
+
+label { font-weight: 500; }
+
+fieldset {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius) !important;
+}
+
+:disabled {
+  cursor: not-allowed !important;
+  opacity: 0.45 !important;
+}
+
+/* Фокус с клавиатуры: тонкий и всегда заметный */
+:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+
+
+/* 8. ТАБЛИЦЫ --------------------------------------------------------------- */
+table {
+  width: 100%;
+  margin: 0 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius) !important;
+  border-collapse: separate;     /* иначе не скругляются углы */
+  border-spacing: 0;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+thead, tbody, tfoot, tr, th, td { background-color: transparent !important; }
+
+th,
+td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background-color: var(--surface) !important;
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+}
+
+tbody tr:last-child > * { border-bottom: 0; }
+tbody tr:hover > * { background-color: var(--surface-hover) !important; }
+
+
+/* 9. ДИАЛОГИ И РАСКРЫВАЮЩИЕСЯ БЛОКИ ---------------------------------------- */
+dialog {
+  padding: var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius) !important;
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.7); }
+
+details {
+  margin: 0 0 var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius) !important;
+}
+summary { cursor: pointer; font-weight: 500; }
+
+
+/* 10. ДВИЖЕНИЕ ------------------------------------------------------------- */
+/* Плавно меняется только цвет и прозрачность: ничего не сдвигается. */
+a, button, input, select, textarea, summary, tr > *, [role="button"] {
+  transition-property: color, background-color, border-color, opacity !important;
+  transition-duration: var(--speed) !important;
+  transition-timing-function: ease-out !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
