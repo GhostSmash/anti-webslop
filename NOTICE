@@ -1,0 +1,37 @@
+Third-party skills and attributions
+
+This repository bundles and adapts skills from the following sources:
+
+- emil-design-eng
+  Source: https://github.com/emilkowalski/skills
+  Author: Emil Kowalski
+  License: MIT
+
+- web-design-guidelines
+  Source: https://github.com/vercel-labs/agent-skills
+  Author: Vercel Labs
+  License: MIT (as stated in upstream README)
+
+- gemini-frontend-design
+  Source: https://github.com/google-gemini/demolab
+  Author: Google Gemini
+  License: Apache-2.0
+  Changes: rules condensed and referenced by the orchestrator
+
+- unslop
+  Source: https://github.com/heydamir/unslop
+  Author: Damir Sokolovsky (heydamir)
+  License: CC BY 4.0
+
+- design-taste-frontend
+  Source: https://github.com/Leonxlnx/taste-skill
+  Author: Leonxlnx
+  License: MIT
+
+- impeccable-lite (adapted from Impeccable)
+  Source: https://github.com/EliasOulkadi/shokunin
+  Original author: Paul Bakaus (https://github.com/pbakaus/impeccable)
+  License: Apache-2.0
+
+This project is not officially affiliated with or endorsed by the original
+authors listed above. All trademarks and copyrights remain with their owners.
