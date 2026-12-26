@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: GhostSmash
   version: "3.0"
-  repo: https://github.com/GhostSmash/agent-skills
+  repo: https://github.com/GhostSmash/anti-webslop
 ---
 
 # Anti-WebSlop — Orchestrator
