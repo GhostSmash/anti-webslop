@@ -25,7 +25,7 @@ Build a set of installed skill names. If a companion skill listed in the
 routing table below is NOT in that set, do not apply its rules — instead
 emit the install command:
 
-    npx skills add GhostSmash/agent-skills --skill <name> --yes
+    npx skills add GhostSmash/anti-webslop --skill <name> --yes
 
 Also read `package.json` / lockfiles / imports to detect Tailwind v3/v4,
 shadcn/ui, Radix UI, Base UI, Lucide, Phosphor, Framer Motion. Use the real
