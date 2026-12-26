@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="anti-webslop banner" width="100%" />
+  <a href="https://ghostsmash.github.io/anti-webslop/"><img src="assets/banner.svg" alt="anti-webslop: open the website" width="100%" /></a>
 </p>
 
 <p align="center">
@@ -11,6 +11,12 @@
 <p align="center">
   A single-command bundle of frontend design engineering skills,<br/>
   with an orchestrator that knows which skill to invoke for which task.
+</p>
+
+<p align="center">
+  <a href="https://ghostsmash.github.io/anti-webslop/"><img src="https://img.shields.io/badge/Open_the_website-%E2%86%92-ff6a4d?style=for-the-badge&labelColor=2b3ee6" alt="Open the website" /></a>
+  <br/>
+  <a href="https://ghostsmash.github.io/anti-webslop/">ghostsmash.github.io/anti-webslop</a>
 </p>
 
 <p align="center">
@@ -134,7 +140,8 @@ stylesheet. Strips diagonal button shines, neon outer glows, muddy
 glassmorphism, and gradient text on headings. Preserves `[data-keep-bg]`
 custom backgrounds and semantic classes (`.btn-danger`,
 `[data-variant="destructive"]`, `button[data-action="report"]`). No
-markup changes required.
+markup changes required. Mode B only cleans up: it does not redesign a page.
+For a new look, use Mode A.
 
 **7-point pre-flight audit.** Runs before every output: no synthetic
 surface effects, chromatic restraint, typography discipline, interactive
@@ -151,6 +158,7 @@ anti-webslop/
 ├── assets/
 │   ├── banner.svg
 │   └── mark.svg
+├── docs/            # website (GitHub Pages)
 └── skills/
     ├── anti-webslop/
     ├── emilkowalski/emil-design-eng/
