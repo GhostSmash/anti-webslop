@@ -4,7 +4,7 @@ description: "Orchestrator for the GhostSmash agent-skills bundle. Removes cheap
 license: MIT
 metadata:
   author: GhostSmash
-  version: "3.0"
+  version: "3.1"
   repo: https://github.com/GhostSmash/anti-webslop
 ---
 
@@ -40,7 +40,8 @@ command rather than assuming it.
 | Rewrite existing UI | unslop | anti-webslop Mode B (fallback) | `/unslop` |
 | Audit design / accessibility | web-design-guidelines | impeccable-lite | `file:line` findings |
 | "Make it look expensive" | design-taste-frontend | gemini-frontend-design | dials + browser check |
-| Fix slop without touching markup | anti-webslop Mode B | — | drop-in CSS |
+| Fix slop without touching markup | anti-webslop Mode B | — | drop-in CSS, cleanup only |
+| "Make it look good", "not like AI" | gemini-frontend-design | emil-design-eng | Mode A |
 | Full redesign pipeline | impeccable-lite | all of the above | Shared Design Laws |
 
 If a task fits multiple rows, start with the highest-priority row that
@@ -60,55 +61,78 @@ constants, springs, `:active`, `transform-origin`, reduced-motion). Use
 
     /* preset: <name> | DESIGN_VARIANCE: n | MOTION_INTENSITY: n | VISUAL_DENSITY: n */
 
-Default layout: asymmetric/editorial, 12-column grid with deliberate empty
-columns. Every interactive element defines default/hover/active/focus-visible/
+**The brief comes first.** A reference or direction from the user overrides
+everything below. Otherwise `gemini-frontend-design` derives layout, palette
+and type from the subject. The presets in Section 4 and an asymmetric
+12-column grid are fallbacks only; using them by default makes every page look
+the same.
+
+Every interactive element defines default/hover/active/focus-visible/
 disabled. Every `<img>` has an `onerror` fallback or sized initials container.
 Use `:focus-visible`, never bare `:focus`.
 
 ## 3. MODE B — INSTANT DROP-IN RESCUE
 
-When the user says "fix this file without rewriting markup", inject the CSS
-block below at the top of the stylesheet (after Tailwind base layer if
-present). It strips synthetic slop while preserving custom backgrounds
-(`[data-keep-bg]`) and semantic button classes.
+Use when the user says "fix this file without rewriting markup". **Mode B is
+cleanup, not design.** It removes effects; it does not create hierarchy,
+typography or layout. Say so when you deliver it, and offer Mode A if the user
+wants the page to look good.
+
+**Step 1. Set the tokens** to match the page before anything else (light
+example; take dark values from Section 4):
 
 ```css
-@layer base {
-  button::before, button::after,
-  [role="button"]::before, [role="button"]::after,
-  .btn::before, .btn::after {
-    background-image: none !important; content: none !important;
+:root {
+  --aw-surface: #fff; --aw-border: rgba(0,0,0,.1);
+  --aw-accent: #2563eb; --aw-on-accent: #fff; --aw-danger: #be123c;
+}
+```
+
+**Step 2. Inject this block at the very top of the stylesheet.** The first
+line must stay first: with `!important`, the earlier layer wins, so semantic
+colours cannot be overwritten by the cleanup rules.
+
+```css
+@layer aw-semantic, aw-rescue;
+
+@layer aw-rescue {
+  /* shines: remove the gradient, keep pseudo-element icons and spinners */
+  :is(button, [role="button"], .btn):not([data-keep-bg], [data-keep-bg] *)::before,
+  :is(button, [role="button"], .btn):not([data-keep-bg], [data-keep-bg] *)::after {
+    background-image: none !important;
   }
-  button, [role="button"], .btn, .card, [class*="shadow"] {
-    box-shadow: var(--aw-shadow, 0 1px 2px rgba(0,0,0,0.3)) !important;
+  :is(button, [role="button"], .btn, .card):not([data-keep-bg], [data-keep-bg] *) {
+    background-image: none !important;
+  }
+  /* glow; box-shadow focus rings are replaced by the outline further down */
+  :is(button, [role="button"], .btn, [class*="shadow"]:not([class*="shadow-none"])):not([data-keep-bg], [data-keep-bg] *) {
+    box-shadow: var(--aw-shadow, none) !important;
     filter: none !important;
   }
-  [class*="backdrop-blur"], [style*="backdrop-filter"] {
+  :is(button, [role="button"], .btn):is([class*="gradient"], .btn-primary):not([data-keep-bg], [data-keep-bg] *) {
+    background-color: var(--aw-accent, #4f46e5) !important;
+    color: var(--aw-on-accent, #fff) !important;
+  }
+  :is([class*="backdrop-blur"], [style*="backdrop-filter"]):not([data-keep-bg], [data-keep-bg] *) {
     backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-    background-color: var(--aw-surface, #111216) !important;
+    background-color: var(--aw-surface, Canvas) !important;
   }
-  [data-keep-bg], [data-keep-bg] * {
-    background-image: revert !important; background-color: revert !important;
+  .card:not([data-keep-bg], [data-keep-bg] *) {
+    border: 1px solid var(--aw-border, color-mix(in srgb, currentColor 14%, transparent)) !important;
   }
-  .btn-danger, [data-variant="destructive"],
-  button[data-action="report"], .report-button {
-    background-color: var(--aw-danger-bg, rgba(244,63,94,0.12)) !important;
-    color: var(--aw-danger, #f43f5e) !important;
-    border-color: color-mix(in oklch, var(--aw-danger, #f43f5e) 35%, transparent) !important;
+  .card:not([data-keep-bg], [data-keep-bg] *) {
+    box-shadow: var(--aw-specular, none) !important;
   }
-  .btn-info, [data-variant="info"] {
-    background-color: var(--aw-info-bg, rgba(56,189,248,0.12)) !important;
-    color: var(--aw-info, #38bdf8) !important;
-  }
-  .card, [class*="rounded-2xl"], [class*="rounded-xl"] {
-    border: 1px solid var(--aw-border, rgba(255,255,255,0.08)) !important;
-    box-shadow: var(--aw-specular, inset 0 1px 0 rgba(255,255,255,0.07)) !important;
-  }
-  h1, h2, h3, .hero-title {
+  /* gradient text on headings; inherit keeps it readable on light and dark */
+  :is(h1, h2, h3, .hero-title):not([data-keep-bg], [data-keep-bg] *),
+  :is(h1, h2, h3, .hero-title) :is([class*="gradient"], .bg-clip-text) {
     background-image: none !important;
-    -webkit-background-clip: border-box !important;
-    background-clip: border-box !important;
-    color: var(--aw-text, #f4f4f5) !important;
+    -webkit-background-clip: border-box !important; background-clip: border-box !important;
+    color: inherit !important; -webkit-text-fill-color: currentColor !important;
+  }
+  :focus-visible {
+    outline: 2px solid var(--aw-accent, #4f46e5) !important;
+    outline-offset: 2px !important;
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -118,10 +142,31 @@ present). It strips synthetic slop while preserving custom backgrounds
     }
   }
 }
+
+@layer aw-semantic {
+  .btn-danger, [data-variant="destructive"],
+  button[data-action="report"], .report-button {
+    background-image: none !important;
+    background-color: var(--aw-danger-bg, rgba(244,63,94,0.12)) !important;
+    color: var(--aw-danger, #e11d48) !important;
+    border-color: color-mix(in oklch, var(--aw-danger, #e11d48) 35%, transparent) !important;
+  }
+  .btn-info, [data-variant="info"] {
+    background-image: none !important;
+    background-color: var(--aw-info-bg, rgba(56,189,248,0.12)) !important;
+    color: var(--aw-info, #0369a1) !important;
+  }
+}
 ```
 
-If a button's only colour was a gradient, add `btn-primary` bound to
-`var(--aw-accent)` so it is not left transparent.
+**Step 3. Read the page's CSS** for slop behind custom class names (gradient
+buttons, cards or headings, `.glass` blur) and add those selectors inside
+`aw-rescue` with a solid replacement colour. A removed gradient must never
+leave a transparent button or invisible text.
+
+`[data-keep-bg]` elements are skipped. Do not use `revert` to protect them:
+it rolls back the author's own background. Button background images such as
+sprite icons are removed too; mark those with `data-keep-bg`.
 
 ## 4. PRESETS — 4 CALIBRATED THEMES
 
@@ -172,6 +217,11 @@ Run before emitting. Any failure → fix first.
    `reimagined`, `unlock the power`); verb+object buttons; hero headline
    contains product noun; no centered three-card grid unless comparison; no
    eyebrow / `01` / LIVE / SCROLL decoration; one primary CTA per section.
+
+**Then look at the page.** Passing the checklist is not proof. Render it at
+390×844 and desktop width, take screenshots, and press the controls in every
+state. Check for unreadable text, lost semantic colours and horizontal scroll.
+If you cannot render it, tell the user it was not checked visually.
 
 ## 6. ATTRIBUTION
 
