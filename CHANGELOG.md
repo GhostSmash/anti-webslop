@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2
+
+- Added an approval gate for broad existing-site redesigns, with focused
+  questions in the user's language before implementation.
+- Clarified that precise changes stay narrowly scoped without an interview.
+
 ## 1.1.1
 
 - Rescue CSS: replaced loose substring selectors (report, stat, shine) with exact class names.
@@ -9,7 +15,7 @@
 
 ## 1.1.0
 
-- Split the single file into a routing `SKILL.md` and five references.
+- Consolidated skill routing and design guidance in the orchestrator.
 - Added the design compendium and the existing-site redesign flow.
 - Resolved the conflict between "proceed without waiting" and the redesign approval gate.
 - Restored the missing opening CSS fence of the token block.

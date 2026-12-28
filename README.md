@@ -127,6 +127,11 @@ If a companion skill is not installed, the orchestrator does not silently
 invent its rules — it prints the exact `npx skills add` command to install
 the missing piece.
 
+For a broad redesign of an existing site, it first audits the current UI,
+asks focused questions in your language, and waits for approval before
+editing files. A precise request, such as changing one control's padding,
+stays narrowly scoped and does not trigger an interview or redesign.
+
 ## Modes
 
 **Mode A — build from scratch.** Default preset from the 4 calibrated

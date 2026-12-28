@@ -4,7 +4,7 @@ description: "Orchestrator for the GhostSmash agent-skills bundle. Removes cheap
 license: MIT
 metadata:
   author: GhostSmash
-  version: "3.1"
+  version: "3.2"
   repo: https://github.com/GhostSmash/anti-webslop
 ---
 
@@ -52,7 +52,27 @@ additional constraints.
 is invoked on a file that is also being rewritten by `unslop`, let `unslop`
 drive and use Mode B only as a final safety pass on classes that survive.
 
-## 2. MODE A — BUILD / REFACTOR FROM SCRATCH
+## 2. EXISTING-SITE REDESIGN GATE
+
+For a broad redesign of an existing site, separate discovery from
+implementation:
+
+1. Inspect the existing UI and summarize the main design problems and
+   constraints you can verify from the project.
+2. Ask a small number of focused questions about unresolved design
+   preferences or scope, in the user's language. For a Russian-language
+   request, conduct the interview in Russian.
+3. Present the proposed direction and wait for the user's approval before
+   editing project files. Until approval, provide findings and a proposal
+   only.
+
+Do not trigger this gate for a precise, bounded change (for example, changing
+one button's padding). Make only the requested change; do not turn it into an
+interview, audit, or redesign. If the user already supplied a specific
+direction and explicitly authorized implementation, ask only about material
+ambiguities that remain.
+
+## 3. MODE A — BUILD / REFACTOR FROM SCRATCH
 
 Delegate the bulk of design decisions to `gemini-frontend-design` (colour,
 typography, hero, no-decorative-noise) and `emil-design-eng` (motion
@@ -71,7 +91,7 @@ Every interactive element defines default/hover/active/focus-visible/
 disabled. Every `<img>` has an `onerror` fallback or sized initials container.
 Use `:focus-visible`, never bare `:focus`.
 
-## 3. MODE B — INSTANT DROP-IN RESCUE
+## 4. MODE B — INSTANT DROP-IN RESCUE
 
 Use when the user says "fix this file without rewriting markup". **Mode B is
 cleanup, not design.** It removes effects; it does not create hierarchy,
@@ -168,7 +188,7 @@ leave a transparent button or invisible text.
 it rolls back the author's own background. Button background images such as
 sprite icons are removed too; mark those with `data-keep-bg`.
 
-## 4. PRESETS — 4 CALIBRATED THEMES
+## 5. PRESETS — 4 CALIBRATED THEMES
 
 Pick one matching the brief. Never default to pure `#000` canvas or pure
 `#fff` buttons unless the user explicitly asks for monochrome.
@@ -190,7 +210,7 @@ border `rgba(0,0,0,0.08)`, text `#09090b`, accent `#2563eb`, radius `8px`.
 Semantic colours always use tinted backgrounds for badges/alerts/status
 chips, not flat saturated fills.
 
-## 5. 7-POINT PRE-FLIGHT AUDIT
+## 6. 7-POINT PRE-FLIGHT AUDIT
 
 Run before emitting. Any failure → fix first.
 
@@ -223,9 +243,9 @@ Run before emitting. Any failure → fix first.
 state. Check for unreadable text, lost semantic colours and horizontal scroll.
 If you cannot render it, tell the user it was not checked visually.
 
-## 6. ATTRIBUTION
+## 7. ATTRIBUTION
 
-Original content (Sections 0, 2, 3, 4, 5, 6) MIT © GhostSmash.
+Original orchestrator content in this file: MIT © GhostSmash.
 Companion skills retain their own licenses — see `NOTICE` and `LICENSE` in
 the repository root. Adapting rules from a companion skill means invoking it,
 not copying it: do not paste a companion's rules into output unless that
